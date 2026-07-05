@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 10 Review · Festival Party Challenge</title>
+<style>
+/* ============ THEME TOKENS ============ */
+:root{
+  --bg1:#fff4d6; --bg2:#ffe0ef; --bg3:#dff6ff;
+  --card:#ffffff; --ink:#2a1a4a; --muted:#6b5b8a;
+  --pink:#e8368f; --gold:#ffb400; --teal:#12b5b0; --purple:#7b3ff2; --coral:#ff6b5c; --green:#2fbf71;
+  --line:#efe4ff; --shadow:0 10px 30px rgba(123,63,242,.16);
+  --radius:22px; --fs:18px;
+  --pill:#fff;
+}
+[data-theme="dark"]{
+  --bg1:#1a1030; --bg2:#241447; --bg3:#0f1836;
+  --card:#241a44; --ink:#f6efff; --muted:#c3b4e6;
+  --line:#3a2a63; --shadow:0 12px 34px rgba(0,0,0,.45);
+  --pill:#2e2154;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Nunito','Segoe UI Rounded','SF Pro Rounded',system-ui,-apple-system,'Segoe UI',Roboto,'Trebuchet MS',sans-serif;
+  color:var(--ink); font-size:var(--fs); line-height:1.5;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2) 45%,var(--bg3));
+  background-attachment:fixed; min-height:100vh; transition:background .4s,color .3s;
+}
+[data-fs="s"]{--fs:16px}
+[data-fs="m"]{--fs:18px}
+[data-fs="l"]{--fs:21px}
+[data-fs="xl"]{--fs:25px}
+h1,h2,h3{line-height:1.15;margin:.2em 0}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--purple);outline-offset:2px;border-radius:8px}
+
+/* ============ TOP BAR ============ */
+.topbar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:10px 14px;background:rgba(255,255,255,.55);backdrop-filter:blur(10px);
+  border-bottom:2px solid var(--line);
+}
+[data-theme="dark"] .topbar{background:rgba(20,10,40,.6)}
+.brand{font-weight:900;color:var(--purple);display:flex;align-items:center;gap:6px;margin-right:auto;font-size:1.05em}
+.brand span{font-size:1.4em}
+.tool{
+  border:none;background:var(--pill);color:var(--ink);border-radius:14px;padding:8px 12px;
+  font-weight:800;font-size:.82em;box-shadow:0 3px 10px rgba(123,63,242,.12);transition:transform .12s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.tool:hover{transform:translateY(-2px)}
+.tool:active{transform:scale(.94)}
+
+/* ============ NAV PILLS ============ */
+.nav{
+  display:flex;gap:8px;overflow-x:auto;padding:12px 14px;scrollbar-width:thin;
+  position:sticky;top:56px;z-index:40;background:linear-gradient(180deg,rgba(255,255,255,.4),transparent);
+}
+[data-theme="dark"] .nav{background:linear-gradient(180deg,rgba(20,10,40,.4),transparent)}
+.navpill{
+  white-space:nowrap;border:2px solid transparent;background:var(--card);color:var(--muted);
+  padding:8px 14px;border-radius:999px;font-weight:800;font-size:.82em;box-shadow:var(--shadow);
+  transition:transform .12s,color .2s;display:flex;align-items:center;gap:6px;
+}
+.navpill.done::after{content:"✓";color:var(--green);font-weight:900}
+.navpill.active{color:#fff;background:linear-gradient(135deg,var(--pink),var(--purple));border-color:#fff}
+.navpill:hover{transform:translateY(-2px)}
+
+/* ============ SECTIONS ============ */
+.wrap{max-width:960px;margin:0 auto;padding:18px 16px 120px}
+.section{display:none;animation:pop .4s ease both}
+.section.show{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-block;background:var(--gold);color:#3a2a00;font-weight:900;
+  padding:4px 12px;border-radius:999px;font-size:.72em;letter-spacing:.5px;text-transform:uppercase}
+.section h2{font-size:1.9em;margin-top:8px}
+.lead{color:var(--muted);font-weight:700;margin:.2em 0 1em}
+
+/* ============ CARDS ============ */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:20px;margin:16px 0;border:2px solid var(--line)}
+.card h3{font-size:1.25em}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.instr{background:linear-gradient(135deg,rgba(232,54,143,.12),rgba(123,63,242,.12));
+  border-left:6px solid var(--pink);border-radius:14px;padding:12px 16px;font-weight:700;margin:10px 0}
+
+/* ============ VOCAB CARD ============ */
+.voc{background:var(--card);border-radius:20px;border:2px solid var(--line);padding:16px;
+  box-shadow:0 6px 18px rgba(123,63,242,.1);transition:transform .15s}
+.voc:hover{transform:translateY(-4px)}
+.voc .emoji{font-size:2.6em}
+.voc .word{font-weight:900;font-size:1.25em;color:var(--purple);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pos{font-size:.7em;background:var(--teal);color:#fff;padding:2px 8px;border-radius:8px;font-weight:800}
+.voc .def{font-weight:600;margin:4px 0}
+.voc .vi{color:var(--pink);font-weight:800}
+.voc .ex{background:var(--bg1);border-radius:12px;padding:8px 10px;margin-top:6px;font-weight:600;font-size:.92em}
+[data-theme="dark"] .voc .ex{background:#1c1338}
+.voc .ex b{color:var(--coral);background:rgba(255,180,0,.25);padding:0 3px;border-radius:5px}
+.say{border:none;background:var(--gold);color:#3a2a00;border-radius:12px;padding:6px 10px;font-weight:900;font-size:.8em}
+.say:active{transform:scale(.9)}
+
+/* ============ BUTTONS / OPTIONS ============ */
+.btn{border:none;border-radius:16px;padding:12px 22px;font-weight:900;font-size:1em;color:#fff;
+  background:linear-gradient(135deg,var(--pink),var(--purple));box-shadow:var(--shadow);transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.95)}
+.btn.alt{background:linear-gradient(135deg,var(--teal),var(--green))}
+.btn.ghost{background:var(--card);color:var(--purple);border:2px solid var(--purple)}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);
+  color:var(--ink);border-radius:14px;padding:12px 14px;margin:8px 0;font-weight:700;transition:transform .1s}
+.opt:hover{transform:translateX(4px);border-color:var(--purple)}
+.opt.correct{background:linear-gradient(135deg,#c7f5d9,#8ef0b5);border-color:var(--green);color:#0a5a2e}
+.opt.wrong{background:linear-gradient(135deg,#ffd3cf,#ffb0a8);border-color:var(--coral);color:#7a1c14}
+[data-theme="dark"] .opt.correct{color:#0a5a2e}
+[data-theme="dark"] .opt.wrong{color:#7a1c14}
+.chip{display:inline-block;border:2px solid var(--purple);background:var(--card);color:var(--purple);
+  border-radius:12px;padding:8px 14px;margin:5px;font-weight:800;transition:transform .1s}
+.chip:hover{transform:translateY(-2px)}
+.chip.used{opacity:.35;pointer-events:none;transform:scale(.9)}
+.chip.sel{background:var(--purple);color:#fff}
+.blank{display:inline-block;min-width:90px;border-bottom:3px dashed var(--pink);text-align:center;
+  font-weight:900;color:var(--pink);margin:0 4px;padding:0 6px;min-height:1.4em}
+.blank.filled{border-bottom-style:solid;color:var(--green)}
+.slot{display:inline-block;min-width:110px;min-height:44px;border:2px dashed var(--purple);border-radius:12px;
+  margin:4px;padding:8px;font-weight:800;text-align:center;vertical-align:middle}
+.slot.filled{border-style:solid;background:rgba(123,63,242,.12)}
+input.txt,textarea.txt,select.txt{
+  font-family:inherit;font-size:.95em;font-weight:700;color:var(--ink);background:var(--card);
+  border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;margin:6px 0}
+textarea.txt{min-height:90px;resize:vertical}
+.feedback{font-weight:900;margin-top:10px;min-height:1.4em}
+.feedback.ok{color:var(--green)}
+.feedback.no{color:var(--coral)}
+.pts{display:inline-block;background:var(--gold);color:#3a2a00;font-weight:900;border-radius:10px;padding:2px 10px;font-size:.8em}
+
+/* ============ MATCH ============ */
+.matchrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.matchcol{flex:1;min-width:140px}
+.mitem{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:12px;margin:8px 0;
+  font-weight:800;text-align:center;transition:transform .1s}
+.mitem:hover{transform:scale(1.03)}
+.mitem.sel{background:var(--gold);color:#3a2a00;border-color:var(--gold)}
+.mitem.matched{background:linear-gradient(135deg,#c7f5d9,#8ef0b5);color:#0a5a2e;border-color:var(--green);pointer-events:none}
+
+/* ============ PROGRESS / DASH ============ */
+.progwrap{background:var(--line);border-radius:999px;height:22px;overflow:hidden;margin:8px 0}
+.progbar{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold),var(--teal));
+  transition:width .6s;border-radius:999px}
+.stat{background:var(--card);border-radius:18px;padding:16px;text-align:center;border:2px solid var(--line);box-shadow:var(--shadow)}
+.stat .big{font-size:2em;font-weight:900;color:var(--purple)}
+.badge{display:inline-flex;flex-direction:column;align-items:center;gap:4px;width:96px;margin:8px;
+  padding:12px 6px;border-radius:16px;background:var(--card);border:2px dashed var(--line);opacity:.45;transition:.3s;text-align:center}
+.badge.earned{opacity:1;border-style:solid;border-color:var(--gold);background:linear-gradient(160deg,#fff6d9,#ffe9b0);color:#5a3a00;transform:scale(1)}
+[data-theme="dark"] .badge.earned{color:#5a3a00}
+.badge .ic{font-size:2em}
+.badge small{font-weight:800;font-size:.7em;line-height:1.1}
+.stars{font-size:1.6em;letter-spacing:2px}
+
+/* ============ HERO ============ */
+.hero{position:relative;text-align:center;padding:30px 16px;overflow:hidden;border-radius:var(--radius)}
+.hero h1{font-size:2.6em;background:linear-gradient(135deg,var(--pink),var(--purple),var(--teal));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .banner{font-size:3.4em;animation:sway 3s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.obj{display:flex;align-items:flex-start;gap:10px;background:var(--card);border-radius:14px;padding:12px 14px;
+  margin:8px 0;font-weight:700;border:2px solid var(--line);text-align:left}
+.obj .ic{font-size:1.4em}
+
+/* confetti */
+.confetti{position:fixed;top:-10px;width:12px;height:12px;z-index:999;pointer-events:none;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(120px);
+  background:var(--purple);color:#fff;font-weight:900;padding:12px 22px;border-radius:16px;z-index:900;
+  box-shadow:var(--shadow);transition:transform .35s}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tab{border:2px solid var(--line);background:var(--card);color:var(--muted);border-radius:12px;
+  padding:8px 14px;font-weight:900;font-size:.85em}
+.tab.active{background:linear-gradient(135deg,var(--teal),var(--purple));color:#fff;border-color:#fff}
+.pane{display:none}
+.pane.show{display:block;animation:pop .3s both}
+
+.mini{font-size:.85em;color:var(--muted);font-weight:700}
+.checkline{display:flex;align-items:center;gap:10px;margin:6px 0;font-weight:700}
+.checkline input{width:22px;height:22px;accent-color:var(--pink)}
+.starter{background:var(--bg3);border-radius:12px;padding:8px 12px;margin:6px 0;font-weight:800;color:var(--purple)}
+[data-theme="dark"] .starter{background:#152244}
+.rowbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.center{text-align:center}
+.hide{display:none!important}
+.wheel-face{font-size:3em;min-height:1.2em;margin:10px 0}
+.dice{font-size:2.4em}
+footer{text-align:center;color:var(--muted);font-weight:700;padding:20px;font-size:.85em}
+.qcount{font-weight:900;color:var(--pink)}
+</style>
+</head>
+<body data-theme="light" data-fs="m">
+
+<div class="topbar">
+  <div class="brand"><span>🎉</span> Unit 10 Party Review</div>
+  <button class="tool" id="btnSound" onclick="toggleSound()">🔊 Sounds</button>
+  <button class="tool" id="btnMusic" onclick="toggleMusic()">🎵 Music</button>
+  <button class="tool" onclick="cycleFont()" id="btnFont">🔤 Text: M</button>
+  <button class="tool" id="btnTheme" onclick="toggleTheme()">🌙 Dark</button>
+  <button class="tool" onclick="toggleFull()">⛶ Full</button>
+  <button class="tool" onclick="resetAll()">↺ Reset</button>
+</div>
+
+<div class="nav" id="nav"></div>
+
+<div class="wrap" id="wrap"></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   Unit 10 Review — Festivals, Feelings, Going to & Will
+   Single-file, offline, A2 primary learners
+   ========================================================= */
+
+/* ---------- STATE ---------- */
+const KEY='unit10review_v1';
+let state=load();
+function load(){
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(s)return s;}catch(e){}
+  return {score:0,stars:0,done:{},acts:{},badges:{},sound:true,music:false,theme:'light',fs:'m'};
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+/* ---------- SOUND (Web Audio, offline) ---------- */
+let AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}return AC;}
+function tone(freq,dur,type,vol,when){
+  if(!state.sound)return; const c=ac(); if(!c)return;
+  const t=(when||c.currentTime); const o=c.createOscillator(),g=c.createGain();
+  o.type=type||'sine'; o.frequency.value=freq; o.connect(g); g.connect(c.destination);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol||.15,t+.02);
+  g.gain.exponentialRampToValueAtTime(.0001,t+(dur||.2)); o.start(t); o.stop(t+(dur||.2)+.02);
+}
+const S={
+  click(){tone(520,.08,'triangle',.12);},
+  correct(){[523,659,784,1047].forEach((f,i)=>tone(f,.18,'sine',.16,ac()?ac().currentTime+i*.09:0));},
+  wrong(){tone(200,.28,'sawtooth',.14);tone(150,.3,'sawtooth',.1);},
+  win(){[523,587,659,784,880,1047].forEach((f,i)=>tone(f,.25,'triangle',.16,ac()?ac().currentTime+i*.1:0));},
+  pop(){tone(700,.06,'square',.1);}
+};
+
+/* ---------- BACKGROUND MUSIC (gentle synth loop) ---------- */
+let musicNode=null,musicTimer=null;
+const MELODY=[523,659,784,659,587,784,880,784, 523,659,784,1047,880,784,659,523];
+function startMusic(){
+  const c=ac(); if(!c)return; let i=0;
+  const step=()=>{ if(!state.music)return;
+    const f=MELODY[i%MELODY.length]; tone(f,.28,'sine',.05);
+    tone(f/2,.4,'triangle',.03); i++; };
+  step(); musicTimer=setInterval(step,340);
+}
+function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null;}}
+
+/* ---------- SPEECH ---------- */
+function speak(text){
+  try{
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='en-US'; u.rate=.85; u.pitch=1.1;
+    const vs=window.speechSynthesis.getVoices();
+    const v=vs.find(x=>/en(-|_)?(US|GB)/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang));
+    if(v)u.voice=v;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+if('speechSynthesis' in window){window.speechSynthesis.onvoiceschanged=()=>{};window.speechSynthesis.getVoices();}
+
+/* ---------- SCORING ---------- */
+function addScore(n){
+  state.score+=n; const ns=Math.floor(state.score/50);
+  if(ns>state.stars){state.stars=ns; toast('⭐ New star earned!'); S.win();}
+  save(); refreshDash();
+}
+function markAct(id){ if(state.acts[id])return false; state.acts[id]=true; save(); return true; }
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800);}
+
+/* ---------- CONFETTI ---------- */
+function confetti(n){
+  const colors=['#e8368f','#ffb400','#12b5b0','#7b3ff2','#ff6b5c','#2fbf71'];
+  for(let i=0;i<(n||40);i++){
+    const c=document.createElement('div');c.className='confetti';
+    c.style.left=Math.random()*100+'vw';c.style.background=colors[i%colors.length];
+    c.style.animationDuration=(2+Math.random()*2)+'s';c.style.transform='rotate('+Math.random()*360+'deg)';
+    if(Math.random()>.5)c.style.borderRadius='50%';
+    document.body.appendChild(c);setTimeout(()=>c.remove(),4200);
+  }
+}
+
+/* ---------- CONTROLS ---------- */
+function toggleSound(){state.sound=!state.sound;document.getElementById('btnSound').textContent=(state.sound?'🔊 Sounds':'🔇 Muted');save();S.click();}
+function toggleMusic(){state.music=!state.music;document.getElementById('btnMusic').textContent=(state.music?'🎵 Music ✓':'🎵 Music');
+  if(state.music){ac()&&ac().resume&&ac().resume();startMusic();}else{stopMusic();}save();}
+const FSMAP={s:'S',m:'M',l:'L',xl:'XL'};const FSORDER=['s','m','l','xl'];
+function cycleFont(){let i=FSORDER.indexOf(state.fs);i=(i+1)%FSORDER.length;state.fs=FSORDER[i];
+  document.body.dataset.fs=state.fs;document.getElementById('btnFont').textContent='🔤 Text: '+FSMAP[state.fs];save();S.click();}
+function toggleTheme(){state.theme=(state.theme==='light'?'dark':'light');document.body.dataset.theme=state.theme;
+  document.getElementById('btnTheme').textContent=(state.theme==='light'?'🌙 Dark':'☀️ Light');save();S.click();}
+function toggleFull(){if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
+  else{document.exitFullscreen&&document.exitFullscreen();}S.click();}
+function resetAll(){
+  if(!confirm('Reset all progress, stars and badges? This cannot be undone.'))return;
+  state={score:0,stars:0,done:{},acts:{},badges:{},sound:state.sound,music:state.music,theme:state.theme,fs:state.fs};
+  save();built={};go('intro');refreshDash();toast('Progress reset. Fresh start! 🎈');
+}
+
+/* ---------- small helpers ---------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+
+/* =========================================================
+   REUSABLE INTERACTIVE COMPONENTS
+   Each returns a DOM node; awards points once via markAct(id)
+   ========================================================= */
+
+/* --- Multiple choice quiz (list of {q, opts, a, [say]}) --- */
+function MCQ(id,title,items,ptsEach){
+  items=shuffle(items); ptsEach=ptsEach||5;
+  const box=el('div','card'); box.appendChild(el('h3',null,title));
+  const bar=el('div','mini'); box.appendChild(bar);
+  let idx=0,correct=0,answered=false;
+  const qwrap=el('div'); box.appendChild(qwrap);
+  const fb=el('div','feedback'); box.appendChild(fb);
+  function render(){
+    answered=false; fb.textContent=''; fb.className='feedback';
+    bar.innerHTML='Question <span class="qcount">'+(idx+1)+'</span> of '+items.length+' &nbsp;·&nbsp; Score: '+correct;
+    qwrap.innerHTML='';
+    const it=items[idx];
+    const qh=el('div','',''); qh.style.fontWeight='800';qh.style.margin='6px 0';qh.innerHTML=it.q;
+    if(it.say){const b=el('button','say','🔊');b.onclick=()=>{S.click();speak(it.say);};qh.appendChild(document.createTextNode(' '));qh.appendChild(b);}
+    qwrap.appendChild(qh);
+    shuffle(it.opts.map((o,i)=>({o,i:i}))).forEach(({o})=>{
+      const b=el('button','opt',esc(o));
+      b.onclick=()=>{
+        if(answered)return; answered=true;
+        if(o===it.a){b.classList.add('correct');correct++;S.correct();fb.textContent='✅ Correct!';fb.className='feedback ok';}
+        else{b.classList.add('wrong');S.wrong();fb.innerHTML='❌ Answer: <b>'+esc(it.a)+'</b>';fb.className='feedback no';
+          [...qwrap.querySelectorAll('.opt')].forEach(x=>{if(x.textContent===it.a)x.classList.add('correct');});}
+        setTimeout(next,1100);
+      };
+      qwrap.appendChild(b);
+    });
+  }
+  function next(){
+    idx++;
+    if(idx>=items.length){
+      qwrap.innerHTML=''; bar.innerHTML='';
+      const pct=Math.round(correct/items.length*100);
+      fb.innerHTML='🎉 You got <b>'+correct+'/'+items.length+'</b> ('+pct+'%)';fb.className='feedback ok';
+      if(markAct(id)){const g=Math.round(ptsEach*items.length*correct/items.length);addScore(g);toast('+'+g+' points!');}
+      const again=el('button','btn ghost','Try again 🔁');again.style.marginTop='10px';
+      again.onclick=()=>{idx=0;correct=0;render();};box.appendChild(again);
+      confetti(24);
+    } else render();
+  }
+  render(); return box;
+}
+
+/* --- Gap fill with a word bank (tokens) --- */
+/* items: {before, after, a, [say]} ; bank auto from answers + extras */
+function GapFill(id,title,intro,items,extras,ptsEach){
+  ptsEach=ptsEach||6;
+  const box=el('div','card');box.appendChild(el('h3',null,title));
+  if(intro)box.appendChild(el('div','instr',intro));
+  const answers=items.map(x=>x.a);
+  const bank=shuffle([...new Set([...answers,...(extras||[])])]);
+  const bankEl=el('div','center'); box.appendChild(bankEl);
+  const list=el('div'); box.appendChild(list);
+  const fb=el('div','feedback'); box.appendChild(fb);
+  let selected=null;const filled={};
+  bank.forEach(w=>{
+    const c=el('button','chip',esc(w));
+    c.onclick=()=>{ if(c.classList.contains('used'))return; S.pop();
+      bankEl.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));
+      if(selected===c){selected=null;}else{selected=c;c.classList.add('sel');}
+    };
+    bankEl.appendChild(c);
+  });
+  items.forEach((it,i)=>{
+    const row=el('div','',''); row.style.margin='10px 0';row.style.fontWeight='700';
+    row.innerHTML=esc(it.before)+' ';
+    const blank=el('span','blank','＿＿＿');
+    blank.onclick=()=>{
+      if(selected){ const w=selected.textContent; blank.textContent=w;blank.classList.add('filled');
+        filled[i]=w; selected.classList.add('used'); selected.classList.remove('sel'); selected=null; S.click();
+      } else if(filled[i]!=null){ // clear
+        const used=[...bankEl.querySelectorAll('.chip')].find(c=>c.textContent===filled[i]&&c.classList.contains('used'));
+        if(used)used.classList.remove('used'); blank.textContent='＿＿＿';blank.classList.remove('filled');delete filled[i];S.pop();
+      }
+    };
+    row.appendChild(blank); row.appendChild(document.createTextNode(' '+it.after));
+    if(it.say){const b=el('button','say','🔊');b.onclick=()=>{S.click();speak(it.say);};row.appendChild(document.createTextNode(' '));row.appendChild(b);}
+    list.appendChild(row);
+  });
+  const check=el('button','btn','Check answers ✅');
+  check.onclick=()=>{
+    let ok=0;
+    items.forEach((it,i)=>{ const b=list.querySelectorAll('.blank')[i];
+      if((filled[i]||'').toLowerCase()===it.a.toLowerCase()){b.style.color='var(--green)';ok++;}
+      else{b.style.color='var(--coral)';b.textContent=it.a;}
+    });
+    if(ok===items.length){S.correct();fb.textContent='🌟 Perfect! All correct!';fb.className='feedback ok';confetti(20);}
+    else{S.wrong();fb.innerHTML='You got <b>'+ok+'/'+items.length+'</b>. The answers are shown.';fb.className='feedback no';}
+    if(markAct(id)){addScore(ptsEach*ok);toast('+'+ptsEach*ok+' points!');}
+  };
+  box.appendChild(check); return box;
+}
+
+/* --- Matching two columns (pairs: [[left,right],...]) --- */
+function Match(id,title,intro,pairs,ptsEach){
+  ptsEach=ptsEach||6;
+  const box=el('div','card');box.appendChild(el('h3',null,title));
+  if(intro)box.appendChild(el('div','instr',intro));
+  const row=el('div','matchrow');box.appendChild(row);
+  const L=el('div','matchcol'),R=el('div','matchcol');row.appendChild(L);row.appendChild(R);
+  const fb=el('div','feedback');box.appendChild(fb);
+  let sel=null,done=0;
+  shuffle(pairs).forEach(p=>{const m=el('div','mitem',esc(p[0]));m.dataset.k=p[0];L.appendChild(m);
+    m.onclick=()=>pick(m,'L');});
+  shuffle(pairs).forEach(p=>{const m=el('div','mitem',esc(p[1]));m.dataset.k=p[0];m.dataset.side='R';R.appendChild(m);
+    m.onclick=()=>pick(m,'R');});
+  function pick(m,side){
+    if(m.classList.contains('matched'))return; S.pop();
+    if(!sel){sel=m;m.classList.add('sel');return;}
+    if(sel===m){sel=null;m.classList.remove('sel');return;}
+    if(sel.parentNode===m.parentNode){sel.classList.remove('sel');sel=m;m.classList.add('sel');return;}
+    // compare
+    if(sel.dataset.k===m.dataset.k){sel.classList.remove('sel');sel.classList.add('matched');m.classList.add('matched');
+      sel=null;done++;S.correct();
+      if(done===pairs.length){fb.textContent='🎉 All matched!';fb.className='feedback ok';confetti(20);
+        if(markAct(id)){addScore(ptsEach*pairs.length);toast('+'+ptsEach*pairs.length+' points!');}}
+    } else { const a=sel;a.classList.add('wrong');m.classList.add('wrong');S.wrong();
+      setTimeout(()=>{a.classList.remove('wrong','sel');m.classList.remove('wrong');},600);sel=null;}
+  }
+  return box;
+}
+
+/* --- Word ordering (tap words to build the sentence) --- */
+function Order(id,title,intro,sentences,ptsEach){
+  ptsEach=ptsEach||6; let idx=0,correct=0;
+  const box=el('div','card');box.appendChild(el('h3',null,title));
+  if(intro)box.appendChild(el('div','instr',intro));
+  const bar=el('div','mini');box.appendChild(bar);
+  const build=el('div','slot');build.style.display='block';build.style.minHeight='50px';build.style.textAlign='left';box.appendChild(build);
+  const pool=el('div','center');pool.style.margin='10px 0';box.appendChild(pool);
+  const fb=el('div','feedback');box.appendChild(fb);
+  const controls=el('div','rowbtns');box.appendChild(controls);
+  const undo=el('button','btn ghost','⬅ Undo');const chk=el('button','btn','Check ✅');
+  controls.appendChild(undo);controls.appendChild(chk);
+  let picked=[];
+  function render(){
+    picked=[];build.innerHTML='<span class="mini">Tap the words in order…</span>';fb.textContent='';fb.className='feedback';
+    bar.innerHTML='Sentence <span class="qcount">'+(idx+1)+'</span> of '+sentences.length;
+    pool.innerHTML='';
+    const words=sentences[idx].split(' ');
+    shuffle(words.map((w,i)=>({w,i}))).forEach(({w,i})=>{
+      const c=el('button','chip',esc(w));c.dataset.i=i;
+      c.onclick=()=>{if(c.classList.contains('used'))return;c.classList.add('used');picked.push({w,el:c});draw();S.pop();};
+      pool.appendChild(c);
+    });
+  }
+  function draw(){build.innerHTML=picked.map(p=>'<span class="chip" style="cursor:default">'+esc(p.w)+'</span>').join(' ')||'<span class="mini">Tap the words in order…</span>';}
+  undo.onclick=()=>{const last=picked.pop();if(last){last.el.classList.remove('used');draw();S.pop();}};
+  chk.onclick=()=>{
+    const made=picked.map(p=>p.w).join(' ');
+    if(made===sentences[idx]){correct++;S.correct();fb.textContent='✅ Great sentence!';fb.className='feedback ok';confetti(14);}
+    else{S.wrong();fb.innerHTML='Almost! Correct: <b>'+esc(sentences[idx])+'</b>';fb.className='feedback no';}
+    setTimeout(()=>{idx++;if(idx>=sentences.length){finish();}else render();},1300);
+  };
+  function finish(){
+    pool.innerHTML='';build.innerHTML='';controls.style.display='none';bar.innerHTML='';
+    fb.innerHTML='🎉 Done! <b>'+correct+'/'+sentences.length+'</b> sentences built.';fb.className='feedback ok';
+    if(markAct(id)){addScore(ptsEach*correct);toast('+'+ptsEach*correct+' points!');}
+  }
+  render();return box;
+}
+
+/* --- Spelling challenge (say word, type it) --- */
+function Spelling(id,title,words,ptsEach){
+  ptsEach=ptsEach||6; let idx=0,correct=0;
+  const box=el('div','card');box.appendChild(el('h3',null,title));
+  box.appendChild(el('div','instr','🔊 Listen to the word, then spell it. Tap the speaker to hear it again.'));
+  const bar=el('div','mini');box.appendChild(bar);
+  const play=el('button','btn alt','🔊 Hear the word');box.appendChild(play);
+  const inp=el('input','txt');inp.placeholder='Type the word here…';inp.autocomplete='off';box.appendChild(inp);
+  const chk=el('button','btn','Check ✅');box.appendChild(chk);
+  const fb=el('div','feedback');box.appendChild(fb);
+  const list=shuffle(words);
+  function render(){bar.innerHTML='Word <span class="qcount">'+(idx+1)+'</span> of '+list.length+' · Score: '+correct;
+    inp.value='';fb.textContent='';fb.className='feedback';inp.focus();speak(list[idx]);}
+  play.onclick=()=>{S.click();speak(list[idx]);};
+  chk.onclick=()=>{
+    if(inp.value.trim().toLowerCase()===list[idx].toLowerCase()){correct++;S.correct();fb.textContent='✅ Spelled correctly!';fb.className='feedback ok';confetti(12);}
+    else{S.wrong();fb.innerHTML='❌ It was <b>'+esc(list[idx])+'</b>';fb.className='feedback no';}
+    setTimeout(()=>{idx++;if(idx>=list.length){bar.innerHTML='';inp.style.display='none';play.style.display='none';chk.style.display='none';
+      fb.innerHTML='🎉 Finished! <b>'+correct+'/'+list.length+'</b> correct.';fb.className='feedback ok';
+      if(markAct(id)){addScore(ptsEach*correct);toast('+'+ptsEach*correct+' points!');}}
+      else render();},1200);
+  };
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')chk.click();});
+  render();return box;
+}
+
+/* --- Choose-the-word dropdown fill (grammar): rows {before,after,opts,a} --- */
+function SelectFill(id,title,intro,rows,ptsEach){
+  ptsEach=ptsEach||6;
+  const box=el('div','card');box.appendChild(el('h3',null,title));
+  if(intro)box.appendChild(el('div','instr',intro));
+  const list=el('div');box.appendChild(list);const fb=el('div','feedback');box.appendChild(fb);
+  const sels=[];
+  rows.forEach(r=>{
+    const row=el('div');row.style.margin='10px 0';row.style.fontWeight='700';
+    row.innerHTML=esc(r.before)+' ';
+    const sel=el('select','txt');sel.style.width='auto';sel.style.display='inline-block';
+    sel.appendChild(new Option('— choose —',''));
+    shuffle(r.opts).forEach(o=>sel.appendChild(new Option(o,o)));
+    row.appendChild(sel);row.appendChild(document.createTextNode(' '+r.after));
+    list.appendChild(row);sels.push({sel,a:r.a});
+  });
+  const chk=el('button','btn','Check ✅');
+  chk.onclick=()=>{let ok=0;sels.forEach(s=>{
+    if(s.sel.value===s.a){s.sel.style.borderColor='var(--green)';ok++;}
+    else{s.sel.style.borderColor='var(--coral)';}});
+    if(ok===sels.length){S.correct();fb.textContent='🌟 All correct!';fb.className='feedback ok';confetti(18);}
+    else{S.wrong();fb.innerHTML='You got <b>'+ok+'/'+sels.length+'</b>. Fix the red ones and try again.';fb.className='feedback no';}
+    if(markAct(id)){addScore(ptsEach*ok);toast('+'+ptsEach*ok+' points!');}
+  };
+  box.appendChild(chk);return box;
+}
+
+/* --- True / False set --- */
+function TrueFalse(id,title,intro,items,ptsEach){ // items: {t, a(true/false)}
+  ptsEach=ptsEach||4;
+  const box=el('div','card');box.appendChild(el('h3',null,title));
+  if(intro)box.appendChild(el('div','instr',intro));
+  const fb=el('div','feedback');
+  let ok=0,answered=0;
+  items.forEach(it=>{
+    const row=el('div','');row.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0;font-weight:700';
+    row.appendChild(el('span','',esc(it.t)));
+    const bt=el('button','chip','👍 True'),bf=el('button','chip','👎 False');
+    row.appendChild(bt);row.appendChild(bf);box.appendChild(row);
+    function ans(v,btn){ if(row.dataset.d)return; row.dataset.d=1; answered++;
+      if(v===it.a){btn.style.background='var(--green)';btn.style.color='#fff';ok++;S.correct();}
+      else{btn.style.background='var(--coral)';btn.style.color='#fff';S.wrong();}
+      if(answered===items.length){fb.innerHTML='🎉 Score: <b>'+ok+'/'+items.length+'</b>';fb.className='feedback ok';
+        if(markAct(id)){addScore(ptsEach*ok);toast('+'+ptsEach*ok+' points!');}confetti(14);}
+    }
+    bt.onclick=()=>ans(true,bt);bf.onclick=()=>ans(false,bf);
+  });
+  box.appendChild(fb);return box;
+}
+
+/* --- Free writing / speaking task with self-check checklist --- */
+function FreeTask(title,intro,starters,checklist,note){
+  const box=el('div','card');box.appendChild(el('h3',null,title));
+  if(intro)box.appendChild(el('div','instr',intro));
+  if(starters&&starters.length){const s=el('div');s.appendChild(el('div','mini','💬 Useful language — tap 🔊 to hear:'));
+    starters.forEach(t=>{const d=el('div','starter');d.innerHTML='“'+esc(t)+'” ';
+      const b=el('button','say','🔊');b.onclick=()=>{S.click();speak(t);};d.appendChild(b);s.appendChild(d);});box.appendChild(s);}
+  const ta=el('textarea','txt');ta.placeholder='Write your ideas here…';box.appendChild(ta);
+  if(checklist){const c=el('div');c.appendChild(el('div','mini','✅ Self-check — tick when you are done:'));
+    checklist.forEach(item=>{const l=el('label','checkline');const cb=el('input');cb.type='checkbox';
+      cb.onchange=()=>{if(cb.checked){S.pop();}};l.appendChild(cb);l.appendChild(el('span','',esc(item)));c.appendChild(l);});box.appendChild(c);}
+  if(note)box.appendChild(el('div','mini','💡 '+note));
+  return box;
+}
+
+/* =========================================================
+   CONTENT DATA
+   ========================================================= */
+const FESTIVALS=[
+ {w:'candle',e:'🕯️',pos:'noun',def:'A stick of wax that gives light when it burns.',vi:'cây nến',ex:['We light a','on the birthday cake.']},
+ {w:'celebrate',e:'🥳',pos:'verb',def:'To do something fun for a special day.',vi:'ăn mừng / tổ chức',ex:['We','the end of the school year.']},
+ {w:'celebration',e:'🎊',pos:'noun',def:'A happy party for a special day.',vi:'lễ kỷ niệm / buổi tiệc',ex:['The','was full of music and games.']},
+ {w:'costume',e:'🎭',pos:'noun',def:'Special clothes you wear to look like someone else.',vi:'trang phục hóa trang',ex:['She wore a lion','to the party.']},
+ {w:'decorate',e:'🎨',pos:'verb',def:'To make a place look pretty for a party.',vi:'trang trí',ex:['Let’s','the classroom with balloons.']},
+ {w:'decorations',e:'🎈',pos:'noun',def:'Pretty things you put up for a party.',vi:'đồ trang trí',ex:['The','looked colourful and fun.']},
+ {w:'fireworks',e:'🎆',pos:'noun',def:'Bright, loud lights in the night sky.',vi:'pháo hoa',ex:['We watched the','at night.']},
+ {w:'invite',e:'✉️',pos:'verb',def:'To ask someone to come to your party.',vi:'mời',ex:['We want to','other classes.']},
+ {w:'parade',e:'🥁',pos:'noun',def:'People walking together on the street with music.',vi:'cuộc diễu hành',ex:['We saw a big','in the town.']},
+ {w:'wish',e:'⭐',pos:'noun / verb',def:'A special hope for something good.',vi:'điều ước / ước',ex:['Make a','and blow out the candles!']}
+];
+const FEELINGS=[
+ {w:'worried',e:'😟',pos:'adjective',def:'Feeling that something bad might happen.',vi:'lo lắng',ex:['Some students felt','before the meeting.']},
+ {w:'relaxed',e:'😌',pos:'adjective',def:'Calm and not worried.',vi:'thư giãn / thoải mái',ex:['Some students were calm and','.']},
+ {w:'annoyed',e:'😤',pos:'adjective',def:'A little angry about something.',vi:'khó chịu / bực bội',ex:['Greg felt','because no one asked his opinion.']},
+ {w:'embarrassed',e:'😳',pos:'adjective',def:'Feeling shy when people look at you.',vi:'xấu hổ / ngại',ex:['Monica felt','when people laughed.']},
+ {w:'bored',e:'🥱',pos:'adjective',def:'Not interested; you want to do something else.',vi:'chán',ex:['Tim felt','and played with his phone.']},
+ {w:'nervous',e:'😰',pos:'adjective',def:'A little scared and worried before something.',vi:'hồi hộp / căng thẳng',ex:['Kevin felt','before he spoke.']},
+ {w:'afraid',e:'😨',pos:'adjective',def:'Scared of something.',vi:'sợ hãi',ex:['He was','to make mistakes.']},
+ {w:'excited',e:'🤩',pos:'adjective',def:'Very happy about something fun.',vi:'phấn khích / hào hứng',ex:['The children felt','about the party.']},
+ {w:'interested',e:'🧐',pos:'adjective',def:'You want to know more about something.',vi:'thích thú / quan tâm',ex:['Other students felt','in the ideas.']},
+ {w:'surprised',e:'😲',pos:'adjective',def:'You did not expect it to happen.',vi:'ngạc nhiên',ex:['The teacher felt','because it was all organised.']}
+];
+
+function vocCard(v){
+  const c=el('div','voc');
+  c.appendChild(el('div','emoji',v.e));
+  const w=el('div','word');w.innerHTML=esc(v.w)+' <span class="pos">'+esc(v.pos)+'</span>';
+  const say=el('button','say','🔊');say.onclick=()=>{S.click();speak(v.w);};w.appendChild(say);
+  c.appendChild(w);
+  c.appendChild(el('div','def',esc(v.def)));
+  c.appendChild(el('div','vi','🇻🇳 '+esc(v.vi)));
+  const ex=el('div','ex',esc(v.ex[0])+' <b>'+esc(v.w)+'</b> '+esc(v.ex[1]));
+  const sb=el('button','say','🔊');sb.style.marginLeft='6px';
+  const sent=v.ex[0]+' '+v.w+' '+v.ex[1];
+  sb.onclick=()=>{S.click();speak(sent);};ex.appendChild(sb);
+  c.appendChild(ex);
+  return c;
+}
+function vocGrid(arr){const g=el('div','grid g2');arr.forEach(v=>g.appendChild(vocCard(v)));return g;}
+
+/* Tabs helper for PPP panes */
+function makeTabs(defs){ // defs: [{label, build()}]
+  const wrap=el('div');
+  const tabs=el('div','tabs');const panes=el('div');
+  defs.forEach((d,i)=>{
+    const t=el('button','tab'+(i===0?' active':''),d.label);
+    const p=el('div','pane'+(i===0?' show':''));
+    t.onclick=()=>{S.click();tabs.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+      panes.querySelectorAll('.pane').forEach(x=>x.classList.remove('show'));
+      t.classList.add('active');p.classList.add('show');
+      if(!p.dataset.built){p.appendChild(d.build());p.dataset.built=1;}
+      window.scrollTo({top:tabs.getBoundingClientRect().top+window.scrollY-120,behavior:'smooth'});};
+    tabs.appendChild(t);panes.appendChild(p);
+    if(i===0){p.appendChild(d.build());p.dataset.built=1;}
+  });
+  wrap.appendChild(tabs);wrap.appendChild(panes);return wrap;
+}
+function completeBtn(sectionId,label){
+  const b=el('button','btn alt',label||'✓ Mark section complete');
+  b.style.marginTop='10px';
+  b.onclick=()=>{ if(!state.done[sectionId]){state.done[sectionId]=true;addScore(15);confetti(30);S.win();toast('Section complete! 🎉');}
+    save();refreshDash();renderNav();b.textContent='✅ Completed!';b.disabled=true;};
+  if(state.done[sectionId]){b.textContent='✅ Completed!';b.disabled=true;}
+  return b;
+}
+
+/* =========================================================
+   SECTION BUILDERS
+   ========================================================= */
+const build={};
+
+/* ---------- 1. INTRO ---------- */
+build.intro=()=>{
+  const s=el('div');
+  const hero=el('div','card hero');
+  hero.innerHTML='<div class="banner">🎪🎆🎈</div>';
+  hero.appendChild(el('div','eyebrow','Unit 10 · Review Lesson'));
+  hero.appendChild(el('h1','','Festivals, Feelings, Plans & Predictions'));
+  hero.appendChild(el('p','lead','A fun party review for young learners 🎉 Get ready to celebrate, plan a party, and guess the future!'));
+  const objs=[
+    ['🎇','Review festival words like <b>fireworks</b>, <b>costume</b> and <b>parade</b>.'],
+    ['😊','Talk about feelings: <b>excited</b>, <b>nervous</b>, <b>relaxed</b> and more.'],
+    ['📝','Use <b>going to</b> to talk about your plans.'],
+    ['🔮','Use <b>will</b> to make predictions about the future.'],
+    ['🗣️','Speak and write short sentences about a class party.']
+  ];
+  const og=el('div');objs.forEach(o=>{const d=el('div','obj');d.innerHTML='<span class="ic">'+o[0]+'</span><span>'+o[1]+'</span>';og.appendChild(d);});
+  hero.appendChild(og);
+  const start=el('button','btn','🚀 Start the lesson');start.style.fontSize='1.2em';start.style.marginTop='14px';
+  start.onclick=()=>{S.win();confetti(40);go('warmup');};
+  hero.appendChild(start);
+  hero.appendChild(el('p','mini','Tip: turn on 🎵 Music and 🔊 Sounds at the top for extra fun.'));
+  s.appendChild(hero);
+  return s;
+};
+
+/* ---------- 2. WARM-UP ---------- */
+build.warmup=()=>{
+  const s=sectionHead('Warm-up','Festival Guessing Game','🎯 Look at the clue. Guess the word, then tap the card to check!');
+  const clues=[
+    {e:'🎆',a:'fireworks'},{e:'🕯️',a:'candle'},{e:'🎭',a:'costume'},{e:'🎊',a:'celebration'},
+    {e:'🎈',a:'decorations'},{e:'🥁',a:'parade'},{e:'✉️',a:'invite'},{e:'⭐',a:'wish'},{e:'🎨',a:'decorate'}
+  ];
+  const card=el('div','card');card.appendChild(el('div','instr','Score points for every card you open. 🔊 = hear the word.'));
+  const grid=el('div','grid g3');card.appendChild(grid);
+  let opened=0;
+  shuffle(clues).forEach(c=>{
+    const t=el('div','voc center');t.style.cursor='pointer';
+    t.innerHTML='<div class="emoji">'+c.e+'</div><div class="mini">Tap to reveal…</div>';
+    t.onclick=()=>{ if(t.dataset.open)return; t.dataset.open=1; opened++;
+      S.correct();speak(c.a);
+      t.innerHTML='<div class="emoji">'+c.e+'</div><div class="word" style="justify-content:center">'+c.a+'</div>';
+      const b=el('button','say','🔊 hear again');b.onclick=(ev)=>{ev.stopPropagation();S.click();speak(c.a);};t.appendChild(b);
+      addScore(3);confetti(8);
+      if(opened===clues.length){toast('🎉 You guessed them all!');confetti(30);}
+    };
+    grid.appendChild(t);
+  });
+  s.appendChild(card);
+  s.appendChild(navBtns('intro','vocab1'));
+  s.appendChild(completeBtn('warmup'));
+  return s;
+};
+
+/* ---------- 3. VOCAB 1: FESTIVALS ---------- */
+build.vocab1=()=>{
+  const s=sectionHead('Vocabulary 1','Festival Words','Learn → Practise → Speak. Follow the three steps below!');
+  s.appendChild(makeTabs([
+    {label:'📖 Learn',build:()=>{
+      const w=el('div');w.appendChild(el('div','instr','Tap 🔊 to hear each word and the example sentence.'));
+      w.appendChild(vocGrid(FESTIVALS));return w;}},
+    {label:'🎮 Practise',build:()=>{
+      const w=el('div');
+      w.appendChild(Match('v1_match','Match the word to the emoji','Tap a word, then tap its picture.',
+        FESTIVALS.slice(0,6).map(v=>[v.w,v.e])));
+      w.appendChild(MCQ('v1_mcq','Choose the correct meaning',[
+        {q:'Which word means “bright lights in the night sky”?',opts:['fireworks','candle','costume'],a:'fireworks',say:'fireworks'},
+        {q:'Which word means “special clothes to dress up”?',opts:['parade','costume','wish'],a:'costume',say:'costume'},
+        {q:'Which word means “ask someone to your party”?',opts:['invite','decorate','celebrate'],a:'invite',say:'invite'},
+        {q:'A happy party for a special day is a…',opts:['celebration','decoration','candle'],a:'celebration',say:'celebration'},
+        {q:'People walking on the street with music is a…',opts:['parade','wish','costume'],a:'parade',say:'parade'}
+      ]));
+      w.appendChild(GapFill('v1_gap','Party planning gap-fill',
+        'The students are organising an end-of-year party. Choose the best word for each space.',[
+        {before:'They want to',after:'the end of the school year.',a:'celebrate'},
+        {before:'They can',after:'the classroom with balloons.',a:'decorate'},
+        {before:'They want to',after:'other classes to the party.',a:'invite'},
+        {before:'Everyone can make a',after:'and watch the fireworks.',a:'wish'},
+        {before:'The',after:'made the room look beautiful.',a:'decorations'}
+      ],['parade','costume','candle']));
+      w.appendChild(Order('v1_order','Build the sentence','Tap the words in the correct order.',[
+        'We are going to celebrate the party','Let us decorate the classroom','I want to invite my friends'
+      ]));
+      w.appendChild(Spelling('v1_spell','Spelling challenge',['candle','costume','parade','invite','wish','fireworks']));
+      return w;}},
+    {label:'🗣️ Speak & Create',build:()=>{
+      const w=el('div');
+      w.appendChild(FreeTask('👫 Pair task: Plan a class party',
+        'Talk with your partner. Use the words you learned. Take turns!',
+        ['We are going to celebrate…','We can decorate…','I want to invite…','There will be…','My wish is…'],
+        ['I used 3 festival words','I spoke in full sentences','My partner and I took turns']));
+      w.appendChild(FreeTask('🎭 Mini role-play: Invite a friend',
+        'Student A invites Student B to a celebration. Then swap roles.',
+        ['Would you like to come to my party?','We are going to celebrate…','There will be fireworks!','Yes, I would love to come!']));
+      w.appendChild(FreeTask('🎨 Creative task: My dream festival poster',
+        'Draw or describe your dream festival. Write about the decorations, costumes and fireworks.',
+        ['My festival is called…','There will be…','People will wear…','We are going to…'],
+        ['I named my festival','I used 4 festival words','I described the fireworks or costumes']));
+      return w;}}
+  ]));
+  s.appendChild(navBtns('warmup','vocab2'));
+  s.appendChild(completeBtn('vocab1'));
+  return s;
+};
+
+/* ---------- 4. VOCAB 2: FEELINGS ---------- */
+build.vocab2=()=>{
+  const s=sectionHead('Vocabulary 2','Feelings','How do you feel? Learn the feeling words, then practise and talk about them.');
+  const emailItems=[
+    {before:'Dear Miss Lynn, before the meeting some students felt',after:'.',a:'worried'},
+    {before:'Greg felt',after:'because nobody asked for his opinion.',a:'annoyed'},
+    {before:'Monica felt',after:'because people laughed at her idea.',a:'embarrassed'},
+    {before:'Tim felt',after:'and played with his phone.',a:'bored'},
+    {before:'But most students felt',after:'and interested!',a:'excited'}
+  ];
+  s.appendChild(makeTabs([
+    {label:'📖 Learn',build:()=>{const w=el('div');w.appendChild(el('div','instr','Look at the face and tap 🔊 to hear the feeling.'));
+      w.appendChild(vocGrid(FEELINGS));return w;}},
+    {label:'🎮 Practise',build:()=>{
+      const w=el('div');
+      w.appendChild(Match('v2_match','Match the feeling to the face','Tap the feeling word, then tap the matching face.',
+        FEELINGS.slice(0,6).map(v=>[v.w,v.e])));
+      w.appendChild(MCQ('v2_mcq','Choose the correct feeling',[
+        {q:'You have a big test tomorrow. You feel…',opts:['nervous','relaxed','bored'],a:'nervous',say:'I feel nervous'},
+        {q:'You are at a fun party with friends. You feel…',opts:['excited','worried','annoyed'],a:'excited',say:'I feel excited'},
+        {q:'People laugh at your mistake. You feel…',opts:['embarrassed','interested','relaxed'],a:'embarrassed',say:'I feel embarrassed'},
+        {q:'Nothing fun to do. You feel…',opts:['bored','surprised','afraid'],a:'bored',say:'I feel bored'},
+        {q:'You get a gift you did not expect. You feel…',opts:['surprised','worried','annoyed'],a:'surprised',say:'I feel surprised'}
+      ]));
+      w.appendChild(GapFill('v2_email','Complete the email about Lynn’s class meeting',
+        'Lynn’s class had a meeting about a party. Fill in the feelings.',emailItems,['relaxed','surprised','afraid']));
+      w.appendChild(spinWheel());
+      w.appendChild(TrueFalse('v2_tf','True or False?','Read about the class meeting. Is it true or false?',[
+        {t:'Greg felt annoyed because nobody asked his opinion.',a:true},
+        {t:'Tim felt excited and helped a lot.',a:false},
+        {t:'Kevin was nervous because he was afraid of mistakes.',a:true},
+        {t:'The teacher felt bored at the end.',a:false},
+        {t:'Some students were calm and relaxed.',a:true}
+      ]));
+      return w;}},
+    {label:'🗣️ Speak & Write',build:()=>{
+      const w=el('div');
+      w.appendChild(FreeTask('🗨️ Speaking: “How do you feel when…?”',
+        'Ask and answer with a partner. Use a feeling word every time.',
+        ['How do you feel before a test?','How do you feel at a party?','I feel… when…','I feel… because…']));
+      w.appendChild(FreeTask('🎤 Mini interview',
+        'Interview 3 classmates. Ask: “How do you feel before a party?” Write their answers.',
+        ['How do you feel before a party?','How do you feel before a game?'],
+        ['I asked 3 classmates','I wrote a feeling word for each one']));
+      w.appendChild(FreeTask('✍️ Writing: 5 feeling sentences',
+        'Write 5 sentences about your feelings before a party, test, game or performance.',
+        ['I feel excited when…','I feel nervous before…','I feel embarrassed when…','I feel relaxed after…','I feel surprised because…'],
+        ['I wrote 5 sentences','I used 5 different feelings','I used capital letters and full stops']));
+      return w;}}
+  ]));
+  s.appendChild(navBtns('vocab1','grammar1'));
+  s.appendChild(completeBtn('vocab2'));
+  return s;
+};
+
+/* spin-the-wheel feeling challenge */
+function spinWheel(){
+  const box=el('div','card center');box.appendChild(el('h3',null,'🎡 Spin the Feelings Wheel'));
+  box.appendChild(el('div','instr','Spin, then make a sentence: “I feel ___ when ___.”'));
+  const face=el('div','wheel-face','😊');box.appendChild(face);
+  const word=el('div','word center');word.style.justifyContent='center';word.textContent='Press spin!';box.appendChild(word);
+  const b=el('button','btn','🎡 Spin!');box.appendChild(b);
+  let spinning=false;
+  b.onclick=()=>{ if(spinning)return; spinning=true;S.pop();
+    let n=0;const iv=setInterval(()=>{const f=FEELINGS[Math.floor(Math.random()*FEELINGS.length)];
+      face.textContent=f.e;word.textContent=f.w;n++;
+      if(n>14){clearInterval(iv);spinning=false;S.correct();speak('I feel '+f.w);confetti(12);
+        if(markAct('v2_wheel')){addScore(6);toast('+6 points!');}}
+    },90);
+  };
+  return box;
+}
+
+/* ---------- 5. GRAMMAR 1: GOING TO ---------- */
+build.grammar1=()=>{
+  const s=sectionHead('Grammar 1','“going to” for Plans','Use “going to” to talk about plans — things we decided before now. 📝');
+  s.appendChild(makeTabs([
+    {label:'📖 Learn',build:()=>{
+      const w=el('div');
+      const c=el('div','card');
+      c.innerHTML='<h3>🧩 The form</h3>'+
+        '<div class="starter">I <b>am</b> going to + verb</div>'+
+        '<div class="starter">You / We / They <b>are</b> going to + verb</div>'+
+        '<div class="starter">He / She / It <b>is</b> going to + verb</div>'+
+        '<h3 style="margin-top:14px">❓ Questions</h3>'+
+        '<div class="starter">Am / Is / Are + subject + going to + verb?</div>'+
+        '<h3 style="margin-top:14px">✅ Short answers</h3>'+
+        '<div class="starter">Yes, I am. / No, I’m not.</div>'+
+        '<div class="starter">Yes, he is. / No, he isn’t.</div>'+
+        '<div class="starter">Yes, they are. / No, they aren’t.</div>';
+      w.appendChild(c);
+      const ex=el('div','card');ex.appendChild(el('h3',null,'👂 Examples from the party plan'));
+      ['Are you going to have another meeting?','No, we aren’t.','We are going to prepare things in small groups.',
+       'Is Lewis going to make the cake?','Yes, he is.','It is going to be a surprise.'].forEach(t=>{
+        const d=el('div','starter');d.innerHTML='“'+esc(t)+'” ';const b=el('button','say','🔊');
+        b.onclick=()=>{S.click();speak(t);};d.appendChild(b);ex.appendChild(d);});
+      w.appendChild(ex);return w;}},
+    {label:'🎮 Practise',build:()=>{
+      const w=el('div');
+      w.appendChild(SelectFill('g1_amisare','Choose am / is / are',
+        'Complete each sentence with the correct word.',[
+        {before:'I',after:'going to bring the balloons.',opts:['am','is','are'],a:'am'},
+        {before:'Lewis',after:'going to make the cake.',opts:['am','is','are'],a:'is'},
+        {before:'We',after:'going to invite other classes.',opts:['am','is','are'],a:'are'},
+        {before:'She',after:'going to wear a costume.',opts:['am','is','are'],a:'is'},
+        {before:'They',after:'going to decorate the room.',opts:['am','is','are'],a:'are'}
+      ]));
+      w.appendChild(GapFill('g1_conv','Gap-fill conversation',
+        'Complete the party planning talk. Use the word bank.',[
+        {before:'A: Are you',after:'to have another meeting?',a:'going'},
+        {before:'B: No, we',after:'. We are going to work in groups.',a:'aren’t'},
+        {before:'A: Is Lewis going',after:'make the cake?',a:'to'},
+        {before:'B: Yes, he',after:'! It is going to be a surprise.',a:'is'}
+      ],['am','are']));
+      w.appendChild(MCQ('g1_short','Short-answer quiz',[
+        {q:'Are you going to invite class 3B? — Yes, ___',opts:['we are.','we is.','I am not.'],a:'we are.'},
+        {q:'Is Lewis going to make the cake? — Yes, ___',opts:['he is.','he are.','he am.'],a:'he is.'},
+        {q:'Are they going to wear costumes? — No, ___',opts:['they aren’t.','they isn’t.','they am not.'],a:'they aren’t.'},
+        {q:'Is Mia going to sing? — No, ___',opts:['she isn’t.','she aren’t.','she am not.'],a:'she isn’t.'}
+      ]));
+      w.appendChild(Order('g1_order','Put the words in order','Tap the words to build a “going to” sentence.',[
+        'We are going to prepare the food','She is going to make a cake','Are you going to invite them'
+      ]));
+      w.appendChild(MCQ('g1_fix','Correct the mistake',[
+        {q:'Find the correct sentence:',opts:['He is going to make the cake.','He are going to make the cake.','He going to make the cake.'],a:'He is going to make the cake.'},
+        {q:'Find the correct sentence:',opts:['They are going to decorate.','They is going to decorate.','They am going to decorate.'],a:'They are going to decorate.'},
+        {q:'Find the correct question:',opts:['Are you going to help?','You are going to help?','Is you going to help?'],a:'Are you going to help?'}
+      ]));
+      return w;}},
+    {label:'🗣️ Produce',build:()=>{
+      const w=el('div');
+      w.appendChild(FreeTask('🗣️ Speaking: Plan your class party',
+        'Answer these questions with a partner using “going to”.',
+        ['What are you going to prepare?','Who is going to make the cake?','Where are you going to decorate?',
+         'Are you going to invite other classes?','What are you going to wear?'],
+        ['I answered all 5 questions','I used “going to” every time']));
+      w.appendChild(FreeTask('✍️ Writing: 5 party plans',
+        'Write 5 sentences about your party plan using “going to”.',
+        ['We are going to…','I am going to…','She is going to…','They are going to…','Are you going to…?'],
+        ['I wrote 5 sentences','I used am / is / are correctly','I used “going to” + verb']));
+      return w;}}
+  ]));
+  s.appendChild(navBtns('vocab2','grammar2'));
+  s.appendChild(completeBtn('grammar1'));
+  return s;
+};
+
+/* ---------- 6. GRAMMAR 2: WILL ---------- */
+build.grammar2=()=>{
+  const s=sectionHead('Grammar 2','“will” for Predictions','Use “will” to say what you think will happen in the future. 🔮');
+  s.appendChild(makeTabs([
+    {label:'📖 Learn',build:()=>{
+      const w=el('div');const c=el('div','card');
+      c.innerHTML='<h3>🧩 The form</h3>'+
+        '<div class="starter"><b>will</b> + base verb → It <b>will</b> be fun.</div>'+
+        '<div class="starter"><b>won’t</b> = will not → The music <b>won’t</b> take long.</div>'+
+        '<h3 style="margin-top:14px">❓ Questions</h3>'+
+        '<div class="starter">Will + subject + verb? → <b>Will</b> the party be OK?</div>'+
+        '<h3 style="margin-top:14px">✅ Short answers</h3>'+
+        '<div class="starter">Yes, it will. / No, it won’t.</div>';
+      w.appendChild(c);
+      const ex=el('div','card');ex.appendChild(el('h3',null,'👂 Examples'));
+      ['Will the party be OK?','Yes, it will.','I think it will go really well.',
+       'The music won’t take long.','There will be time to organise the music.'].forEach(t=>{
+        const d=el('div','starter');d.innerHTML='“'+esc(t)+'” ';const b=el('button','say','🔊');
+        b.onclick=()=>{S.click();speak(t);};d.appendChild(b);ex.appendChild(d);});
+      w.appendChild(ex);return w;}},
+    {label:'🎮 Practise',build:()=>{
+      const w=el('div');
+      w.appendChild(SelectFill('g2_willwont','Choose will or won’t',
+        'Read the meaning, then choose “will” (yes) or “won’t” (no).',[
+        {before:'I think the party',after:'be great! (yes)',opts:['will','won’t'],a:'will'},
+        {before:'The music',after:'take long. It is short. (no)',opts:['will','won’t'],a:'won’t'},
+        {before:'There',after:'be lots of food. (yes)',opts:['will','won’t'],a:'will'},
+        {before:'We',after:'need another meeting. (no)',opts:['will','won’t'],a:'won’t'},
+        {before:'Everyone',after:'be excited! (yes)',opts:['will','won’t'],a:'will'}
+      ]));
+      w.appendChild(GapFill('g2_pred','Complete the prediction',
+        'Finish each prediction with the best word.',[
+        {before:'I think it',after:'go really well.',a:'will'},
+        {before:'There will',after:'time to organise the music.',a:'be'},
+        {before:'Will the party',after:'OK? Yes, it will.',a:'be'},
+        {before:'The music won’t',after:'long.',a:'take'}
+      ],['won’t','are','make']));
+      w.appendChild(Order('g2_q','Make questions with will','Tap the words to make a question.',[
+        'Will the party be fun','Will there be fireworks','Will your friends come'
+      ]));
+      w.appendChild(MCQ('g2_short','Short-answer practice',[
+        {q:'Will the party be fun? — Yes, ___',opts:['it will.','it wills.','it won’t be.'],a:'it will.'},
+        {q:'Will we need another meeting? — No, ___',opts:['we won’t.','we will not need.','we won’t be.'],a:'we won’t.'},
+        {q:'Will there be music? — Yes, ___',opts:['there will.','there will be yes.','it is.'],a:'there will.'}
+      ]));
+      w.appendChild(MCQ('g2_quiz','Party prediction quiz',[
+        {q:'Which is a correct prediction?',opts:['It will rain tomorrow.','It will rains tomorrow.','It will to rain.'],a:'It will rain tomorrow.'},
+        {q:'Which means “will not”?',opts:['won’t','willn’t','wo not'],a:'won’t'},
+        {q:'Choose the correct sentence:',opts:['There will be a parade.','There will to be a parade.','There will being a parade.'],a:'There will be a parade.'}
+      ]));
+      return w;}},
+    {label:'🗣️ Produce',build:()=>{
+      const w=el('div');
+      w.appendChild(FreeTask('🔮 Speaking: Make predictions',
+        'Predict a party, festival, school trip or weekend. Use “will” and “won’t”.',
+        ['Will the party be fun?','Will your friends come?','Will there be music?',
+         'Will people wear costumes?','Will there be fireworks?','Will everyone be excited?'],
+        ['I made 6 predictions','I used will and won’t']));
+      w.appendChild(FreeTask('✍️ Writing: 5 predictions',
+        'Write 5 predictions using “will” or “won’t”.',
+        ['I think it will…','There will be…','It won’t…','Everyone will…','I think people will…'],
+        ['I wrote 5 predictions','I used will and won’t','I used will + base verb']));
+      return w;}}
+  ]));
+  s.appendChild(navBtns('grammar1','integrated'));
+  s.appendChild(completeBtn('grammar2'));
+  return s;
+};
+
+/* ---------- 7. INTEGRATED REVIEW ---------- */
+build.integrated=()=>{
+  const s=sectionHead('Integrated Review','Put It All Together','Now mix everything: festival words, feelings, “going to” and “will”. 🧠');
+  s.appendChild(GapFill('int_note','📌 Complete the party plan note',
+    'Read the note about the end-of-year party.',[
+    {before:'We are',after:'to have an end-of-year party!',a:'going'},
+    {before:'We will',after:'the classroom with balloons.',a:'decorate'},
+    {before:'We are going to',after:'other classes.',a:'invite'},
+    {before:'There',after:'be music and games.',a:'will'},
+    {before:'I think everyone',after:'be excited!',a:'will'}
+  ],['won’t','celebrate','are']));
+  s.appendChild(GapFill('int_email','💌 Complete the feelings email',
+    'Fill the feelings and plans in Mai’s email.',[
+    {before:'Before the party I feel a little',after:'.',a:'nervous'},
+    {before:'But I am also very',after:'!',a:'excited'},
+    {before:'We are',after:'to wear costumes.',a:'going'},
+    {before:'I think the party',after:'be great.',a:'will'}
+  ],['bored','are','decorate']));
+  s.appendChild(SelectFill('int_going','🗨️ Complete the “going to” conversation',
+    'Choose the correct words.',[
+    {before:'A:',after:'you going to make the cake?',opts:['Are','Is','Am'],a:'Are'},
+    {before:'B: Yes, I',after:'. It is going to be chocolate!',opts:['am','is','are'],a:'am'},
+    {before:'A: Who',after:'going to bring the music?',opts:['is','are','am'],a:'is'}
+  ]));
+  s.appendChild(SelectFill('int_will','🔮 Complete the “will” conversation',
+    'Choose will or won’t.',[
+    {before:'A: Do you think the party',after:'be fun?',opts:['will','won’t'],a:'will'},
+    {before:'B: Yes! But we',after:'have much time.',opts:['will','won’t'],a:'won’t'},
+    {before:'A: There',after:'be fireworks at the end!',opts:['will','won’t'],a:'will'}
+  ]));
+  s.appendChild(MCQ('int_mixed','🎯 Mixed grammar quiz',[
+    {q:'We ___ going to celebrate.',opts:['are','is','am'],a:'are'},
+    {q:'I think it ___ rain. (prediction)',opts:['will','are','is'],a:'will'},
+    {q:'She ___ going to wear a costume.',opts:['is','are','will'],a:'is'},
+    {q:'The music ___ take long. (not)',opts:['won’t','isn’t','aren’t'],a:'won’t'},
+    {q:'They felt ___ because nobody asked them.',opts:['annoyed','excited','relaxed'],a:'annoyed'},
+    {q:'Bright lights in the sky are ___.',opts:['fireworks','candles','costumes'],a:'fireworks'}
+  ],6));
+  const bg=el('div','card');bg.appendChild(el('h3',null,'🎲 Speaking board game'));
+  bg.appendChild(el('div','instr','Roll the dice, land on a topic, and speak for 15 seconds!'));
+  const topics=['A festival I like 🎆','A feeling before a test 😰','My party plan (going to) 📝','A prediction (will) 🔮','A costume I want 🎭','Who I will invite ✉️'];
+  const face=el('div','center dice','🎲');bg.appendChild(face);
+  const out=el('div','word center');out.style.justifyContent='center';out.textContent='Press roll!';bg.appendChild(out);
+  const roll=el('button','btn center','🎲 Roll the dice');bg.appendChild(roll);
+  roll.onclick=()=>{S.pop();let n=0;const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
+    const iv=setInterval(()=>{face.textContent=faces[Math.floor(Math.random()*6)];n++;
+      if(n>10){clearInterval(iv);const i=Math.floor(Math.random()*topics.length);out.textContent=topics[i];
+        S.correct();confetti(10);if(markAct('int_board')){addScore(6);toast('+6 points!');}}
+    },90);};
+  s.appendChild(bg);
+  s.appendChild(navBtns('grammar2','speaking'));
+  s.appendChild(completeBtn('integrated'));
+  return s;
+};
+
+/* ---------- 8. SPEAKING PRODUCTION ---------- */
+build.speaking=()=>{
+  const s=sectionHead('Speaking','Plan an End-of-Year Party 🎉','Work in pairs or groups. Talk about your dream class party!');
+  const card=el('div','card');
+  card.appendChild(el('h3',null,'🗣️ Talk about these six things'));
+  const points=[
+    ['🎊','What are you going to <b>celebrate</b>?'],
+    ['🎈','How are you going to <b>decorate</b> the room?'],
+    ['✉️','Who are you going to <b>invite</b>?'],
+    ['🍰','What food are you going to <b>prepare</b>?'],
+    ['🎮','What activities <b>will there be</b>?'],
+    ['😊','How <b>will people feel</b>?']
+  ];
+  points.forEach(p=>{const d=el('div','obj');d.innerHTML='<span class="ic">'+p[0]+'</span><span>'+p[1]+'</span>';card.appendChild(d);});
+  s.appendChild(card);
+  s.appendChild(FreeTask('💬 Useful language',
+    'Use these sentence starters when you speak. Tap 🔊 to hear them.',
+    ['We are going to…','He / She is going to…','There will be…','I think people will…','I feel…','I’m excited because…'],null,
+    'Take turns so everyone speaks!'));
+  const chk=el('div','card');chk.appendChild(el('h3',null,'✅ Speaking checklist'));
+  ['I used “going to” for our plans','I used “will” for a prediction','I used 2 festival words',
+   'I said how people will feel','I listened to my partner','I spoke in full sentences'].forEach(t=>{
+    const l=el('label','checkline');const cb=el('input');cb.type='checkbox';
+    cb.onchange=()=>{if(cb.checked){S.pop();if([...chk.querySelectorAll('input')].every(x=>x.checked)){
+      if(markAct('speak_check')){addScore(12);confetti(24);toast('🎉 Great speaking! +12');}}}};
+    l.appendChild(cb);l.appendChild(el('span','',t));chk.appendChild(l);});
+  s.appendChild(chk);
+  s.appendChild(navBtns('integrated','writing'));
+  s.appendChild(completeBtn('speaking'));
+  return s;
+};
+
+/* ---------- 9. WRITING PRODUCTION ---------- */
+build.writing=()=>{
+  const s=sectionHead('Writing','My Class Party Message ✍️','Write a short email about your class party plan. Follow the frame!');
+  const card=el('div','card');
+  card.appendChild(el('div','instr','Include: 2 sentences with <b>going to</b>, 2 with <b>will</b>, 2 festival words, 2 feeling words.'));
+  const frame=el('div');
+  frame.innerHTML='<div class="starter">Hi ______,</div>'+
+    '<div class="starter">We are going to have a class party.</div>'+
+    '<div class="starter">We are going to ______.</div>'+
+    '<div class="starter">There will be ______.</div>'+
+    '<div class="starter">I think everyone will ______.</div>'+
+    '<div class="starter">I feel ______ because ______.</div>'+
+    '<div class="starter">See you soon!</div>';
+  card.appendChild(frame);
+  const ta=el('textarea','txt');ta.style.minHeight='180px';ta.placeholder='Write your email here…';card.appendChild(ta);
+  s.appendChild(card);
+  const chk=el('div','card');chk.appendChild(el('h3',null,'✅ Self-check box'));
+  const rules=['2 sentences with “going to”','2 sentences with “will”','2 festival words (e.g. fireworks, costume)',
+    '2 feeling words (e.g. excited, nervous)','Capital letters and full stops','I started with “Hi” and ended with “See you soon!”'];
+  rules.forEach(t=>{const l=el('label','checkline');const cb=el('input');cb.type='checkbox';
+    cb.onchange=()=>{if(cb.checked){S.pop();if([...chk.querySelectorAll('input')].every(x=>x.checked)){
+      if(markAct('write_check')){addScore(14);confetti(26);toast('🌟 Wonderful writing! +14');}}}};
+    l.appendChild(cb);l.appendChild(el('span','',t));chk.appendChild(l);});
+  s.appendChild(chk);
+  s.appendChild(navBtns('speaking','game'));
+  s.appendChild(completeBtn('writing'));
+  return s;
+};
+
+/* ---------- 10. FINAL GAME: FESTIVAL PARTY CHALLENGE ---------- */
+build.game=()=>{
+  const s=sectionHead('Final Game','🏆 Festival Party Challenge','Answer questions to collect party items. Collect all 6 to win the party!');
+  const ITEMS=[['🕯️','candle'],['🎭','costume'],['🎈','decorations'],['🍰','cake'],['🎵','music'],['🎆','fireworks']];
+  const Q=[
+    {type:'mcq',q:'🎆 Bright lights in the night sky are…',opts:['fireworks','candles','parades'],a:'fireworks'},
+    {type:'gap',before:'😳 Monica felt',after:'because people laughed.',opts:['embarrassed','excited','relaxed'],a:'embarrassed'},
+    {type:'mcq',q:'📝 We ___ going to decorate the room.',opts:['are','is','am'],a:'are'},
+    {type:'fix',q:'Which sentence is correct?',opts:['He is going to sing.','He are going to sing.','He going to sing.'],a:'He is going to sing.'},
+    {type:'mcq',q:'🔮 I think the party ___ be fun. (prediction)',opts:['will','are','is'],a:'will'},
+    {type:'match',q:'🎭 Which emoji means “costume”?',opts:['🎭','🕯️','🥁'],a:'🎭'},
+    {type:'gap',before:'🎉 We want to',after:'the end of the year.',opts:['celebrate','worry','bored'],a:'celebrate'},
+    {type:'mcq',q:'😰 Before a test, you feel…',opts:['nervous','relaxed','bored'],a:'nervous'},
+    {type:'bonus',q:'⭐ BONUS! The music ___ take long. (not)',opts:['won’t','will','are'],a:'won’t'}
+  ];
+  const card=el('div','card');
+  const tray=el('div','center');tray.style.fontSize='2em';tray.style.letterSpacing='6px';
+  const collected=[];
+  function drawTray(){tray.innerHTML=ITEMS.map((it,i)=>collected.includes(i)?it[0]:'⬜').join(' ');}
+  drawTray();card.appendChild(el('div','instr','🎁 Your party tray — collect all 6 items!'));card.appendChild(tray);
+  const bar=el('div','mini center');card.appendChild(bar);
+  const qarea=el('div');card.appendChild(qarea);
+  const fb=el('div','feedback center');card.appendChild(fb);
+  let idx=0,right=0;
+  function render(){
+    fb.textContent='';fb.className='feedback center';qarea.innerHTML='';
+    bar.innerHTML='Question <span class="qcount">'+(idx+1)+'</span> of '+Q.length;
+    const it=Q[idx];
+    const qh=el('div','');qh.style.cssText='font-weight:900;margin:10px 0;text-align:center;font-size:1.05em';
+    qh.innerHTML=it.type==='gap'?(esc(it.before)+' ______ '+esc(it.after)):esc(it.q||'');
+    qarea.appendChild(qh);
+    shuffle(it.opts).forEach(o=>{
+      const b=el('button','opt',esc(o));b.style.textAlign='center';
+      b.onclick=()=>{ if(qarea.dataset.d)return; qarea.dataset.d=1;
+        if(o===it.a){b.classList.add('correct');right++;S.correct();
+          const gi=Math.min(collected.length,ITEMS.length-1);collected.push(gi);drawTray();
+          fb.innerHTML='✅ You collected '+ITEMS[gi][0]+' '+ITEMS[gi][1]+'!';fb.className='feedback ok center';confetti(14);
+        } else{b.classList.add('wrong');S.wrong();fb.innerHTML='❌ Answer: <b>'+esc(it.a)+'</b>';fb.className='feedback no center';
+          [...qarea.querySelectorAll('.opt')].forEach(x=>{if(x.textContent===it.a)x.classList.add('correct');});}
+        setTimeout(()=>{qarea.dataset.d='';idx++;if(idx>=Q.length)finish();else render();},1200);
+      };
+      qarea.appendChild(b);
+    });
+  }
+  function finish(){
+    qarea.innerHTML='';bar.innerHTML='';
+    const win=right>=Math.ceil(Q.length*0.6);
+    fb.innerHTML='🎉 You got <b>'+right+'/'+Q.length+'</b> and collected '+collected.length+' items!';
+    fb.className='feedback ok center';
+    const stars='⭐'.repeat(right>=8?3:right>=6?2:1);
+    const res=el('div','center');res.innerHTML='<div class="stars">'+stars+'</div>';
+    if(win){res.innerHTML+='<div class="word center" style="justify-content:center">🏅 Party Master badge earned!</div>';
+      state.badges.game=true;}
+    qarea.appendChild(res);S.win();confetti(60);
+    if(markAct('game_done')){addScore(20+right*3);toast('+'+(20+right*3)+' points!');}
+    save();refreshDash();
+    const again=el('button','btn ghost','Play again 🔁');again.onclick=()=>{idx=0;right=0;collected.length=0;drawTray();qarea.dataset.d='';render();};
+    qarea.appendChild(again);
+  }
+  render();
+  s.appendChild(card);
+  s.appendChild(navBtns('writing','dashboard'));
+  s.appendChild(completeBtn('game'));
+  return s;
+};
+
+/* ---------- 11. DASHBOARD ---------- */
+build.dashboard=()=>{
+  const s=sectionHead('Dashboard','My Learning Progress 📊','See your score, stars, badges and finished sections here!');
+  const d=el('div');d.id='dashBody';s.appendChild(d);
+  const reset=el('button','btn ghost','↺ Restart the whole lesson');reset.style.marginTop='14px';reset.onclick=resetAll;
+  s.appendChild(reset);
+  s.appendChild(navBtns('game','intro'));
+  setTimeout(refreshDash,0);
+  return s;
+};
+
+const BADGES=[
+  {id:'warmup',ic:'🎯',name:'Game On'},
+  {id:'vocab1',ic:'🎆',name:'Festival Star'},
+  {id:'vocab2',ic:'😊',name:'Feelings Friend'},
+  {id:'grammar1',ic:'📝',name:'Planner Pro'},
+  {id:'grammar2',ic:'🔮',name:'Future Teller'},
+  {id:'integrated',ic:'🧠',name:'Review Champ'},
+  {id:'speaking',ic:'🗣️',name:'Super Speaker'},
+  {id:'writing',ic:'✍️',name:'Writing Whiz'},
+  {id:'game',ic:'🏅',name:'Party Master'}
+];
+const SECTION_LIST=['warmup','vocab1','vocab2','grammar1','grammar2','integrated','speaking','writing','game'];
+
+function refreshDash(){
+  const d=document.getElementById('dashBody'); if(!d)return;
+  const doneCount=SECTION_LIST.filter(x=>state.done[x]).length;
+  const pct=Math.round(doneCount/SECTION_LIST.length*100);
+  d.innerHTML='';
+  const stats=el('div','grid g3');
+  stats.appendChild(el('div','stat','<div class="big">'+state.score+'</div><div class="mini">Points</div>'));
+  stats.appendChild(el('div','stat','<div class="stars">'+('⭐'.repeat(Math.min(state.stars,5))||'—')+'</div><div class="mini">'+state.stars+' stars</div>'));
+  stats.appendChild(el('div','stat','<div class="big">'+pct+'%</div><div class="mini">Complete</div>'));
+  d.appendChild(stats);
+  const pcard=el('div','card');pcard.appendChild(el('h3',null,'Progress'));
+  const pw=el('div','progwrap');const pb=el('div','progbar');pb.style.width=pct+'%';pw.appendChild(pb);pcard.appendChild(pw);
+  pcard.appendChild(el('div','mini',doneCount+' of '+SECTION_LIST.length+' sections completed'));
+  d.appendChild(pcard);
+  const bcard=el('div','card');bcard.appendChild(el('h3',null,'🏅 Achievement badges'));
+  const bg=el('div','center');
+  BADGES.forEach(b=>{const earned=state.done[b.id]||state.badges[b.id];
+    const badge=el('div','badge'+(earned?' earned':''));
+    badge.innerHTML='<div class="ic">'+b.ic+'</div><small>'+b.name+'</small>';bg.appendChild(badge);});
+  bcard.appendChild(bg);d.appendChild(bcard);
+  const scard=el('div','card');scard.appendChild(el('h3',null,'📋 Sections completed'));
+  SECTION_LIST.forEach(x=>{const done=state.done[x];const row=el('div','checkline');
+    row.innerHTML='<span>'+(done?'✅':'⬜')+'</span><span style="font-weight:800">'+META[x].title+'</span>';scard.appendChild(row);});
+  d.appendChild(scard);
+  if(pct===100){const done=el('div','card center');done.innerHTML='<div class="banner">🎉🏆🎉</div><h3>You finished the whole lesson!</h3><p class="lead">Amazing work! You are a Party Master! 🥳</p>';d.appendChild(done);}
+}
+
+/* =========================================================
+   FRAMEWORK: nav, routing, headers
+   ========================================================= */
+const META={
+  intro:{title:'Home',emoji:'🏠'},
+  warmup:{title:'Warm-up',emoji:'🎯'},
+  vocab1:{title:'Festivals',emoji:'🎆'},
+  vocab2:{title:'Feelings',emoji:'😊'},
+  grammar1:{title:'Going to',emoji:'📝'},
+  grammar2:{title:'Will',emoji:'🔮'},
+  integrated:{title:'Review',emoji:'🧠'},
+  speaking:{title:'Speaking',emoji:'🗣️'},
+  writing:{title:'Writing',emoji:'✍️'},
+  game:{title:'Game',emoji:'🏆'},
+  dashboard:{title:'Dashboard',emoji:'📊'}
+};
+const ORDER=['intro','warmup','vocab1','vocab2','grammar1','grammar2','integrated','speaking','writing','game','dashboard'];
+
+function sectionHead(eyebrow,title,lead){
+  const s=el('div');
+  s.appendChild(el('div','eyebrow',eyebrow));
+  s.appendChild(el('h2',null,title));
+  if(lead)s.appendChild(el('p','lead',lead));
+  return s;
+}
+function navBtns(prev,next){
+  const w=el('div','rowbtns');
+  if(prev){const b=el('button','btn ghost','⬅ '+META[prev].title);b.onclick=()=>go(prev);w.appendChild(b);}
+  if(next){const b=el('button','btn','Next: '+META[next].title+' ➡');b.onclick=()=>go(next);w.appendChild(b);}
+  return w;
+}
+let built={};
+const wrap=document.getElementById('wrap');
+function go(id){
+  S.click();
+  wrap.innerHTML='';
+  const sec=el('div','section show');
+  sec.appendChild(build[id]());
+  wrap.appendChild(sec);
+  wrap.appendChild(el('footer',null,'Unit 10 Review · Festivals · Feelings · Going to · Will 🎉'));
+  current=id;renderNav();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+let current='intro';
+function renderNav(){
+  const nav=document.getElementById('nav');nav.innerHTML='';
+  ORDER.forEach(id=>{
+    const p=el('button','navpill'+(id===current?' active':'')+((state.done[id]||id==='intro'||id==='dashboard')&&id!==current&&state.done[id]?' done':''),
+      META[id].emoji+' '+META[id].title);
+    if(state.done[id]&&id!==current)p.classList.add('done');
+    p.onclick=()=>go(id);nav.appendChild(p);
+  });
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+function init(){
+  document.body.dataset.theme=state.theme;
+  document.body.dataset.fs=state.fs;
+  document.getElementById('btnTheme').textContent=(state.theme==='light'?'🌙 Dark':'☀️ Light');
+  document.getElementById('btnFont').textContent='🔤 Text: '+FSMAP[state.fs];
+  document.getElementById('btnSound').textContent=(state.sound?'🔊 Sounds':'🔇 Muted');
+  document.getElementById('btnMusic').textContent=(state.music?'🎵 Music ✓':'🎵 Music');
+  // resume audio on first tap
+  document.body.addEventListener('pointerdown',()=>{ac()&&ac().resume&&ac().resume();if(state.music&&!musicTimer)startMusic();},{once:true});
+  renderNav();
+  go('intro');
+}
+init();
+</script>
+</body>
+</html>
